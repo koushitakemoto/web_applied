@@ -1,6 +1,8 @@
 function update(dt){
+    const prevBottom=player.y+player.h;
     updatePlayer(dt);
     updateEnemies(dt);
+    collideWithEnemies(prevBottom);
 }
 
 function draw(){

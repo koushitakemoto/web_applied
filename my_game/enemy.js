@@ -21,9 +21,21 @@ function updateEnemies(dt){
     }
 }
 
+function collideWithEnemies(prevBottom){
+    for(const enemy of enemies){
+        if(aabb(player,enemy)&&prevBottom<=enemy.y&&player.vy>0){
+            enemy.alive=false;
+            player.vy=-JUMP_SPEED/2;
+        }
+    }
+    enemies=enemies.filter((enemy)=>enemy.alive);
+}
+
 function drawEnemies(){
     ctx.fillStyle="#ff6b6b";
     for(const enemy of enemies){
         ctx.fillRect(enemy.x,enemy.y,enemy.w,enemy.h);
     }
+    ctx.fillStyle="#e8eeff";
+    ctx.fillText("敵="+enemies.length,10,40);
 }
