@@ -4,12 +4,19 @@ const MOVE_SPEED=240;
 const MAX_JUMPS=2;
 const FALL_GRAVITY_RATE=2;
 
-const player={x:80,y:20,w:32,h:32,vx:0,vy:0,isGrounded:false,jumpsLeft:MAX_JUMPS,state:"idle",frameIndex:0,frameTimer:0};
+const player={x:80,y:20,w:32,h:32,vx:0,vy:0,isGrounded:false,jumpsLeft:MAX_JUMPS,state:"idle",frameIndex:0,frameTimer:0,facing:1};
 
 const playerImg=new Image();
 playerImg.src="7-3_bird.png";
 const FRAME_SIZE=32;
 const FRAME_TIME=0.12;
+
+const ANIMS={
+    idle:{row:0,count:2},
+    run:{row:1,count:4},
+    jump:{row:2,count:2},
+    fall:{row:3,count:2},
+}
 
 const STATE_COLORS={idle:"#7ef5e1",run:"#6dd3ff",jump:"#ffd166",fall:"#ff9999"};
 
@@ -59,23 +66,40 @@ function updatePlayer(dt){
     }
     player.x=player.x+player.vx*dt;
 
+    if(player.vx>0){
+        player.facing=1;
+    }
+    if(player.vx<0){
+        player.facing=-1;
+    }
+
     const g=player.vy>0?GRAVITY*FALL_GRAVITY_RATE:GRAVITY;
     player.vy=player.vy+g*dt;
     player.y=player.y+player.vy*dt;
     collideWithFloor();
-    player.state=decideState();
 
+    const newState=decideState();
+    if(newState!==player.state){
+        player.state=newState;
+        player.frameIndex=0;
+        player.frameTimer=0;
+    }
     player.frameTimer=player.frameTimer+dt;
     if(player.frameTimer>=FRAME_TIME){
-        player.frameIndex=(player.frameIndex+1)%4;
+        player.frameIndex=(player.frameIndex+1)%ANIMS[player.state].count;
         player.frameTimer=0;
     }
 }
 
 function drawPlayer(){
     const sx=player.frameIndex*FRAME_SIZE;
-    const sy=1*FRAME_SIZE;
-    ctx.drawImage(playerImg,sx,sy,FRAME_SIZE,FRAME_SIZE,player.x,player.y,player.w,player.h);
+    const sy=ANIMS[player.state].row*FRAME_SIZE;
+
+    ctx.save();
+    ctx.translate(player.x+player.w/2,player.y+player.h/2);
+    ctx.scale(player.facing,1);
+    ctx.drawImage(playerImg,sx,sy,FRAME_SIZE,FRAME_SIZE,-player.w/2,-player.h/2,player.w,player.h);
+    ctx.restore();
 
     ctx.fillStyle="#e8eeff";
     ctx.font="14px monospace";
