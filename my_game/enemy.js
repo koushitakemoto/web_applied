@@ -1,15 +1,28 @@
-function createEnemy(x,vx){
-    return{x:x,y:floor.y-32,w:32,h:32,vx:vx,alive:true};
+function createEnemy(x,vx,type="normal"){
+    return{x:x,y:floor.y-32,w:32,h:32,vx:vx,alive:true,type:type,startX:x};
 }
 
 let enemies=[];
 enemies.push(createEnemy(200,80));
 enemies.push(createEnemy(380,-120));
 enemies.push(createEnemy(540,60));
+enemies.push(createEnemy(500,60,"patrol"));
 
 function updateEnemies(dt){
     for(const enemy of enemies){
         enemy.x=enemy.x+enemy.vx*dt;
+
+        if(enemy.type==="patrol"){
+            if(enemy.x>enemy.startX+80){
+                enemy.x=enemy.startX+80;
+                enemy.vx=-Math.abs(enemy.vx);
+            }
+              if (enemy.x < enemy.startX - 80) {
+                enemy.x = enemy.startX - 80;
+                enemy.vx = Math.abs(enemy.vx);
+        }
+    }
+
         if(enemy.x<0){
             enemy.x=0;
             enemy.vx=-enemy.vx;
@@ -31,9 +44,13 @@ function collideWithEnemies(prevBottom){
     enemies=enemies.filter((enemy)=>enemy.alive);
 }
 
-function drawEnemies(){
-    ctx.fillStyle="#ff6b6b";
+function drawEnemies(){ 
     for(const enemy of enemies){
+        if(enemy.type==="patrol"){
+            ctx.fillStyle="#feca57";
+        }else{
+            ctx.fillStyle="#ff6b6b";
+        }
         ctx.fillRect(enemy.x,enemy.y,enemy.w,enemy.h);
     }
     ctx.fillStyle="#e8eeff";
