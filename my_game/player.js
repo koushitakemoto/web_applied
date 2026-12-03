@@ -3,8 +3,10 @@ const JUMP_SPEED=700;
 const MOVE_SPEED=240;
 const MAX_JUMPS=2;
 const FALL_GRAVITY_RATE=2;
+const MAX_HP = 3;
+const HIT_TIME = 1;
 
-const player={x:80,y:20,w:32,h:32,vx:0,vy:0,isGrounded:false,jumpsLeft:MAX_JUMPS,state:"idle",frameIndex:0,frameTimer:0,facing:1};
+const player={x:80,y:20,w:32,h:32,vx:0,vy:0,isGrounded:false,jumpsLeft:MAX_JUMPS,state:"idle",frameIndex:0,frameTimer:0,facing:1, hp: MAX_HP, hitTimer: 0};
 
 const playerImg=new Image();
 playerImg.src="7-3_bird.png";
@@ -89,9 +91,15 @@ function updatePlayer(dt){
         player.frameIndex=(player.frameIndex+1)%ANIMS[player.state].count;
         player.frameTimer=0;
     }
+    if (player.hitTimer > 0) {
+    player.hitTimer = player.hitTimer - dt;
+  }
 }
 
 function drawPlayer(){
+    if (player.hitTimer > 0) {
+    ctx.globalAlpha = 0.4;
+        }
     const sx=player.frameIndex*FRAME_SIZE;
     const sy=ANIMS[player.state].row*FRAME_SIZE;
 
@@ -100,8 +108,9 @@ function drawPlayer(){
     ctx.scale(player.facing,1);
     ctx.drawImage(playerImg,sx,sy,FRAME_SIZE,FRAME_SIZE,-player.w/2,-player.h/2,player.w,player.h);
     ctx.restore();
+    ctx.globalAlpha = 1;
 
     ctx.fillStyle="#e8eeff";
     ctx.font="14px monospace";
-    ctx.fillText("vy="+player.vy.toFixed(0)+"jumpsLeft="+player.jumpsLeft+"state="+player.state+"frameIndex="+player.frameIndex,10,20);
+    ctx.fillText("vy="+player.vy.toFixed(0)+"   jumpsLeft="+player.jumpsLeft+"   state="+player.state+"   frameIndex="+player.frameIndex+ "   hp = " + player.hp,10,20);
 }

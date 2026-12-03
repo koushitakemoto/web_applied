@@ -39,6 +39,9 @@ function collideWithEnemies(prevBottom){
         if(aabb(player,enemy)&&prevBottom<=enemy.y&&player.vy>0){
             enemy.alive=false;
             player.vy=-JUMP_SPEED/2;
+                } else if (aabb(player, enemy) && player.hitTimer <= 0) {
+                    player.hp = player.hp - 1;
+                    player.hitTimer = HIT_TIME;
         }
     }
     enemies=enemies.filter((enemy)=>enemy.alive);
