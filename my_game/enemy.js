@@ -1,14 +1,37 @@
+const MAX_ENEMIES = 6;
+
 function createEnemy(x,vx,type="normal"){
     return{x:x,y:floor.y-32,w:32,h:32,vx:vx,alive:true,type:type,startX:x};
 }
 
 let enemies=[];
+let spawnTimer = 0;
+let nextSpawn = 2;
+
 function resetEnemies() {
 enemies = [];
 enemies.push(createEnemy(200,80));
 enemies.push(createEnemy(380,-120));
 enemies.push(createEnemy(540,60));
 enemies.push(createEnemy(500,60,"patrol"));
+
+spawnTimer = 0;
+nextSpawn = 2;
+}
+
+function spawnEnemies(dt) {
+  spawnTimer = spawnTimer + dt;
+  if (spawnTimer >= nextSpawn) {
+    if (enemies.length < MAX_ENEMIES) {
+      if (Math.random() < 0.5) {
+        enemies.push(createEnemy(0, 100));
+      } else {
+        enemies.push(createEnemy(canvas.width - 32, -100));
+    }
+    spawnTimer = 0;
+    nextSpawn = 1 + Math.random() * 2;
+}
+  }
 }
 
 function updateEnemies(dt){
