@@ -25,6 +25,12 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+canvas.addEventListener("pointerdown", () => {
+  if (gameState === "title" || gameState === "gameover") {
+    startGame();
+  }
+});
+
 function update(dt){
     if (gameState !== "play") {
     return;
@@ -46,7 +52,7 @@ function drawMessage(text, sub) {
   ctx.fillText(text, canvas.width / 2, 150);
   ctx.font = "16px sans-serif";
   ctx.fillText(sub, canvas.width / 2, 190);
-  ctx.textAlign = "left";   // ほかの文字のために戻す
+  ctx.textAlign = "left";
   ctx.font = "14px monospace";
 }
 
@@ -54,16 +60,17 @@ function drawHud() {
   ctx.fillStyle = "#e8eeff";
   ctx.fillText("SCORE " + score, 500, 20);
   ctx.strokeStyle = "#e8eeff";
-  ctx.strokeRect(500, 30, 120, 12);                       // HP バーの枠
+  ctx.strokeRect(500, 30, 120, 12);
   ctx.fillStyle = "#7ef5e1";
-  ctx.fillRect(500, 30, 120 * player.hp / MAX_HP, 12);   // HP の分だけ塗る
+  ctx.fillRect(500, 30, 120 * player.hp / MAX_HP, 12);
 }
 
 function draw(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
     drawStage();
      if (gameState === "title") {
-    drawMessage("my game", "Enter で始める");
+    drawMessage("my game", "Enter かクリック で始める");
+    drawAim();
     return;
   }
     drawEnemies();
@@ -73,8 +80,9 @@ function draw(){
     drawMessage("PAUSE", "P でつづける");
   }
     if (gameState === "gameover") {
-    drawMessage("GAME OVER", "Enter でもう一度");
+    drawMessage("GAME OVER", "SCORE " + score + " Enter かクリック でもう一度");
   }
+  drawAim();
 }
 
 let last=performance.now();
