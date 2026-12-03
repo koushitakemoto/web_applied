@@ -69,7 +69,7 @@ function draw(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
     drawStage();
      if (gameState === "title") {
-    drawMessage("my game", "Enter かクリック で始める");
+    drawMessage("bird survival", "Enter かクリック で始める");
     drawAim();
     return;
   }
