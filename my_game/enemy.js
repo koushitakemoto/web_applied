@@ -1,4 +1,4 @@
-const MAX_ENEMIES = 6;
+const MAX_ENEMIES = 20;
 
 function createEnemy(x,vx,type="normal"){
     return{x:x,y:floor.y-32,w:32,h:32,vx:vx,alive:true,type:type,startX:x};
