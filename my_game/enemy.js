@@ -3,10 +3,13 @@ function createEnemy(x,vx,type="normal"){
 }
 
 let enemies=[];
+function resetEnemies() {
+enemies = [];
 enemies.push(createEnemy(200,80));
 enemies.push(createEnemy(380,-120));
 enemies.push(createEnemy(540,60));
 enemies.push(createEnemy(500,60,"patrol"));
+}
 
 function updateEnemies(dt){
     for(const enemy of enemies){
