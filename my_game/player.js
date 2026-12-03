@@ -139,6 +139,7 @@ function drawCannon() {
   ctx.save();
   ctx.translate(player.x + player.w / 2, player.y + player.h / 2);
   ctx.rotate(player.aim);
+  ctx.fillStyle = "#ffd166";
   ctx.fillRect(0, -3, 28, 6);
   ctx.restore();
 }
