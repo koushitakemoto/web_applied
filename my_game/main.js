@@ -5,6 +5,7 @@ function resetGame() {
   resetPlayer();
   resetEnemies();
   resetBars();
+  resetShield();
   score = 0;
 }
  
@@ -40,6 +41,8 @@ function update(dt){
     updatePlayer(dt);
     spawnEnemies(dt);
     updateEnemies(dt);
+    updateShield(dt);
+    collideShieldWithEnemies();
     collideWithEnemies(prevBottom);
     updateBars(dt);
     collideWithBars();
@@ -78,6 +81,7 @@ function draw(){
   }
     drawEnemies();
     drawBars();
+    drawShield();
     drawPlayer();
     drawCannon();
     drawHud();
