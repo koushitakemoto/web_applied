@@ -7,6 +7,7 @@ function resetGame() {
   resetBars();
   resetBullets();
   resetShield();
+  resetChasers();
   score = 0;
 }
  
@@ -49,6 +50,8 @@ function update(dt){
     collideWithBars();
     updateBullets(dt); 
     collideBullets(); 
+    updateChasers(dt);
+    collideWithChasers();
      if (player.hp <= 0) {
     gameState = "gameover";
   }
@@ -85,6 +88,7 @@ function draw(){
     drawEnemies();
     drawBars();
     drawShield();
+    drawChasers();
     drawPlayer();
     drawCannon();
     drawBullets(); 
