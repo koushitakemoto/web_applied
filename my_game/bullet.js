@@ -20,10 +20,22 @@ function createBullet(cx, cy, angle) {
 }
 
 let bullets = [];
+const POPUP_LIFE = 0.7;
+let popups = [];
 let shootTimer = 0;
+
+function showScorePopup(enemy) {
+  popups.push({
+    x: enemy.x + enemy.w / 2,
+    y: enemy.y,
+    text: "+1",
+    life: POPUP_LIFE
+  });
+}
 
 function resetBullets() {
   bullets = [];
+  popups = [];
   shootTimer = 0;
 }
 
@@ -35,7 +47,10 @@ function shoot() {
   const pcy = player.y + player.h / 2;
   const tipX = pcx + Math.cos(player.aim) * 28;
   const tipY = pcy + Math.sin(player.aim) * 28;
+  const spread = 15 * Math.PI / 180;
+  bullets.push(createBullet(tipX, tipY, player.aim - spread));
   bullets.push(createBullet(tipX, tipY, player.aim));
+  bullets.push(createBullet(tipX, tipY, player.aim + spread));
   shootTimer = SHOOT_TIME;
 }
 
@@ -59,6 +74,15 @@ function updateBullets(dt) {
   bullets = bullets.filter((b) => b.alive);
 }
 
+function updatePopups(dt) {
+  for (const p of popups) {
+    p.y = p.y - 40 * dt;
+    p.life = p.life - dt;
+  }
+
+  popups = popups.filter((p) => p.life > 0);
+}
+
 function collideBullets() {
   for (const b of bullets) {
     for (const enemy of enemies) {
@@ -66,6 +90,9 @@ function collideBullets() {
         b.alive = false;
         enemy.alive = false;
         score = score + 1;
+
+        showScorePopup(enemy); 
+
       }
     }
   }
@@ -79,4 +106,18 @@ function drawBullets() {
   }
   ctx.fillStyle = "#e8eeff";
   ctx.fillText("弾 = " + bullets.length, 10, 60);
+}
+
+function drawPopups() {
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 18px sans-serif";
+  ctx.textAlign = "center";
+
+  for (const p of popups) {
+    ctx.globalAlpha = p.life / POPUP_LIFE;
+    ctx.fillText(p.text, p.x, p.y);
+  }
+
+  ctx.globalAlpha = 1;
+  ctx.textAlign = "left";
 }

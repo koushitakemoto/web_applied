@@ -8,6 +8,15 @@ let enemies=[];
 let spawnTimer = 0;
 let nextSpawn = 2;
 
+function showScorePopup(enemy) {
+  popups.push({
+    x: enemy.x + enemy.w / 2,
+    y: enemy.y,
+    text: "+1",
+    life: POPUP_LIFE
+  });
+}
+
 function resetEnemies() {
 enemies = [];
 enemies.push(createEnemy(200,80));
@@ -66,6 +75,7 @@ function collideWithEnemies(prevBottom){
             enemy.alive=false;
             player.vy=-JUMP_SPEED/2;
             score = score + 1;
+            showScorePopup(enemy);
                 } else if (aabb(player, enemy) && player.hitTimer <= 0) {
                     player.hp = player.hp - 1;
                     player.hitTimer = HIT_TIME;

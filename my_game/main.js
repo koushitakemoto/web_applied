@@ -51,6 +51,7 @@ function update(dt){
     updateBullets(dt); 
     collideBullets(); 
     updateChasers(dt);
+    updatePopups(dt);
     collideWithChasers();
      if (player.hp <= 0) {
     gameState = "gameover";
@@ -92,6 +93,7 @@ function draw(){
     drawPlayer();
     drawCannon();
     drawBullets(); 
+    drawPopups();
     drawHud();
       if (gameState === "pause") {
     drawMessage("PAUSE", "P でつづける");

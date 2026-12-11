@@ -43,6 +43,7 @@ function collideShieldWithEnemies() {
     if (enemy.alive && aabb(box, enemy)) {
       enemy.alive = false;
       score = score + 1;
+      showScorePopup(enemy);
     }
   }
 
